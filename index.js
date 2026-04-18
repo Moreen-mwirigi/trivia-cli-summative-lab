@@ -35,6 +35,7 @@ function nextQuestion(){
 if(index < questions.length){
     const current = questions[index]
     console.log(`\nQuestion ${index + 1}/ ${questions.length}: ${current.q}`)
+    current.choices.forEach(choices => console.log(choices))
     rl.question("Answer: ", checkAnswer)
 } 
 else { gameOver ()}
@@ -55,8 +56,8 @@ function gameOver(){
     const timeTaken = Math.round((Date.now()-start)/1000)
     const scorePercent = Math.round((score/questions.length)*100)
     console.log("Questions Complete")
-    console.log(scorePercent)
-    console.log(timeTaken)
+    console.log(`Score: ${score}/${questions.length}(${scorePercent}%)`)
+    console.log(`Total time: ${timeTaken}s`)
     console.log(scorePercent===100? "Excellent" : scorePercent >=50? "Good": "Fair")
     rl.close()
 }
